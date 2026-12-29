@@ -1,22 +1,44 @@
-import styled from "styled-components";
+import styled, { css } from 'styled-components'
 
-export const Button = styled.button`
-  width: 20vw;
-  background: linear-gradient(24deg, #000000 50.62%, #333333 85.61%);
-  border-radius: 20px;
+export type ButtonVariant = 'accent' | 'outline' | 'dark'
+
+const variants = {
+  accent: css`
+    background: ${(props) => props.theme.colors.accent};
+    color: ${(props) => props.theme.colors.accentText};
+    border: 1px solid ${(props) => props.theme.colors.accent};
+  `,
+  outline: css`
+    background: transparent;
+    color: ${(props) => props.theme.colors.textPrimary};
+    border: 1px solid ${(props) => props.theme.colors.border};
+  `,
+  dark: css`
+    background: ${(props) => props.theme.colors.background};
+    color: ${(props) => props.theme.colors.textPrimary};
+    border: 1px solid ${(props) => props.theme.colors.background};
+  `,
+}
+
+export const Button = styled.button<{ $variant?: ButtonVariant }>`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.5rem;
+  border-radius: 6px;
+  font-size: ${(props) => props.theme.fontSize.md};
+  font-weight: 600;
   cursor: pointer;
-  border: none;
-  h1 {
-    color: white;
-  }
+  white-space: nowrap;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+
+  ${(props) => variants[props.$variant ?? 'accent']}
+
   &:hover {
-    transform: translateX(5px) scale(1.02);
+    opacity: 0.85;
   }
 
-  @media screen and (min-width: 100px) and (max-width:800px){
-    width: auto;
-    h1{
-      font-size:2rem;
-    }
+  &:active {
+    transform: scale(0.98);
   }
 `
